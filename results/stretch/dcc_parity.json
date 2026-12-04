@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "case": "minor_rename",
+      "core": "BLOCK",
+      "core_reason": "BREAKING_REQUIRES_MAJOR",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "minor_rename.junit.xml"
+    },
+    {
+      "case": "major_unapproved",
+      "core": "BLOCK",
+      "core_reason": "MISSING_CONSUMER_APPROVAL",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "major_unapproved.junit.xml"
+    },
+    {
+      "case": "major_approved",
+      "core": "PASS",
+      "core_reason": "MIGRATION_VERIFIED",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "major_approved.junit.xml"
+    }
+  ],
+  "explanation": "datacontract-cli kiểm tra tương thích cấu trúc giữa hai file (breaking trả 1 khi đổi status sang order_status) và kiểm tra dữ liệu thực tế khớp schema candidate (ci trả 0 ở cả ba ca với dữ liệu orders_v2). Ngược lại, cổng core CP3 còn kiểm tra quy tắc semver (chặn minor_rename vì chưa tăng major) và phê duyệt consumer gắn SHA-256 candidate (chặn major_unapproved dù dữ liệu khớp schema)."
+}
